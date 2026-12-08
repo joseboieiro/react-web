@@ -32,10 +32,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/sobre">Sobre</Link>
             <Link href="/caracteristicas">Características</Link>
             <Link href="/tecnologias">Tecnologias</Link>
+            <Link href="/contador">Contador</Link>
+            <Link href="/input">Input</Link>
           </nav>
         </header>
         
-        <main className="bg-blue-200 p-5 rounded-2xl max-w-2xl min-h-[70vh]">
+        <main className="bg-blue-200 text-gray-900 p-5 rounded-2xl max-w-2xl min-h-[70vh]">
           {children}
         </main>
         
