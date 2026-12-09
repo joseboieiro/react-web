@@ -2,6 +2,7 @@
 import useSWR from 'swr'
 import { Product } from '@/models/interfaces'
 import ProdutoCard from '@/components/ProdutoCard/ProdutoCard'
+import { Spinner } from '@/components/ui/spinner'
 
 async function fetcher(url: string) {
     const res = await fetch(url)
@@ -16,7 +17,7 @@ async function fetcher(url: string) {
 export default function ProdutosPage() {
     const { data: products, error, isLoading } = useSWR<Product[]>('https://deisishop.pw.deisi.ulusofona.pt/products', fetcher)
 
-    if (isLoading) return <p>A carregar...</p>
+    if (isLoading) return <Spinner className="size-8" />
     if (error) return <p>{error.message}</p>
 
     return (
