@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [new URL('https://deisishop.pw.deisi.ulusofona.pt/**')],
+  },
 };
 
 export default nextConfig;

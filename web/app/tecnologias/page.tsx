@@ -1,18 +1,15 @@
 import tecnologias from '@/app/data/tecnologias.json';
-import Image from 'next/image'
+import TecnologiaCard from '@/components/TecnologiaCard/TecnologiaCard';
 
 export default function Page() {
     return (
         <>
             <h2>Tecnologias Exploradas</h2>
-            <ul>
-                {tecnologias.map((tecnologia, i) => {
-                    return <li key={i}><div>
-                        <h1>{tecnologia.description + tecnologia.image}</h1>
-                        <Image src={`tecnologias/${tecnologia.image}`} alt={tecnologia.title} width={200} height={200} unoptimized/>
-                    </div></li>
-                })}
-            </ul>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
+                {tecnologias.map((tecnologia, i) => (
+                    <TecnologiaCard key={i} index={i} title={tecnologia.title} image={tecnologia.image} />
+                ))}
+            </div>
         </>
     )
 }
